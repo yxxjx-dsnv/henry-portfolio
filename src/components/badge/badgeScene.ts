@@ -403,7 +403,8 @@ export async function createBadgeScene(
   onHand: (at: { x: number; y: number } | null) => void = () => {}, // the demonstration's fingertip, on the canvas
   room: () => { top: number; bottom: number } | null = () => null, // phones: the band of the canvas (px) the badge should fill
 ) {
-  await RAPIER.init();
+  // the physics wasm downloads and compiles while the scene below is built
+  const physics = RAPIER.init();
   let disposed = false;
   let raf = 0;
   let resting = 0; // frames in a row with nothing moving (declared up here: the first resize() wakes)
@@ -569,12 +570,16 @@ export async function createBadgeScene(
   const hw = makeHardware(metal, yarn(knitFold));
   scene.add(hw.clasp, hw.eye, hw.yoke);
 
+  await physics;
   const rig = buildLanyard(RAPIER, PHYSICS);
   const straps = rig.straps.map(() => {
     const r = makeRibbon(webbing);
     scene.add(r.mesh);
     return r;
   });
+  // compile the shaders now, in parallel where the driver allows, rather than
+  // all at once inside the first frame (a visible hitch as the badge appears)
+  await renderer.compileAsync(scene, camera);
 
   // ---- pointer: grab and drag, or brush past to flick ----
   const ray = new THREE.Raycaster();

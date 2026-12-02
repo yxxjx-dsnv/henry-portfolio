@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 
 // A line worth keeping, every time Home opens — author set off to the right.
 // Click it for another. A small seed renders instantly; the full pool
@@ -47,10 +47,8 @@ const pick = (avoid?: string): Quote => {
 export function DailyQuote() {
   const [[text, author], setQuote] = useState<Quote>(() => pick());
 
-  useEffect(() => {
-    loadPool();
-  }, []);
-
+  // the full pool (200 KB) only matters once someone reaches for the quote, so it
+  // waits for a hover or focus instead of competing with the first load
   const another = useCallback(() => {
     // make sure clicks can reach the full pool even on a cold cache
     loadPool();
@@ -58,7 +56,14 @@ export function DailyQuote() {
   }, []);
 
   return (
-    <button type="button" className="hero-quote" title="Click for another" onClick={another}>
+    <button
+      type="button"
+      className="hero-quote"
+      title="Click for another"
+      onClick={another}
+      onPointerEnter={loadPool}
+      onFocus={loadPool}
+    >
       <em>“{text}”</em>
       <span className="hero-quote-author">— {author}</span>
     </button>

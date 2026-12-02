@@ -5,8 +5,9 @@ import { attachCoverResistance } from './coverResistance';
 
 // The home page's cover: one full screen with the ID badge hanging over the
 // name. Two ways down to the site: scroll, or pull the badge down like a
-// slingshot and let go. Scroll back up and the badge is still swinging. The 3D loads after the page is idle, so it never
-// holds up the first paint; until then (or without WebGL) the cover is just type.
+// slingshot and let go. Scroll back up and the badge is still swinging. The 3D
+// downloads once the cover is on screen and is built in the next idle moment, so it
+// never holds up the first paint; until then (or without WebGL) the cover is just type.
 export function BadgeCover() {
   const { t } = useLang();
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -216,8 +217,13 @@ export function BadgeCover() {
   useEffect(() => {
     let cancelled = false;
     let scene: { dispose(): void } | undefined;
+    const idle = window.requestIdleCallback ?? ((f: () => void) => window.setTimeout(f, 1));
+    const cancelIdle = window.cancelIdleCallback ?? window.clearTimeout;
+    let handle: number | undefined;
+    // download right away, alongside the rest of the page; build in the next idle moment
     const start = () =>
       import('./badgeScene')
+        .then((mod) => new Promise<typeof mod>((done) => (handle = idle(() => done(mod), { timeout: 300 }))))
         .then(({ createBadgeScene }) =>
           cancelled || !canvasRef.current
             ? undefined
@@ -262,12 +268,6 @@ export function BadgeCover() {
           if (!cancelled) setState('error');
           console.error('Badge could not start:', e);
         });
-    const idle = window.requestIdleCallback ?? ((f: () => void) => window.setTimeout(f, 1));
-    const cancelIdle = window.cancelIdleCallback ?? window.clearTimeout;
-    let handle: number | undefined;
-    const kick = () => (handle = idle(start, { timeout: 1500 }));
-    const ready = () =>
-      document.readyState === 'complete' ? kick() : window.addEventListener('load', kick, { once: true });
     // Built only once the cover is actually on screen: coming back to Home lands
     // below it, and building the scene there would just stall the page you're reading.
     const cover = coverRef.current;
@@ -278,17 +278,16 @@ export function BadgeCover() {
               // landing exactly below the cover still counts as "touching" (ratio 0)
               if (e.intersectionRatio <= 0) return;
               io?.disconnect();
-              ready();
+              start();
             },
             { threshold: 0.01 },
           )
         : undefined;
     if (io && cover) io.observe(cover);
-    else ready();
+    else start();
     return () => {
       cancelled = true;
       io?.disconnect();
-      window.removeEventListener('load', kick);
       if (handle !== undefined) cancelIdle(handle);
       scene?.dispose();
     };
