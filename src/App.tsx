@@ -60,7 +60,7 @@ const PAGE_TITLES: Record<string, string> = {
   '/writing/to-the-moon-and-back': 'To the moon and back — Henry Kim',
   '/writing/hector-and-the-search-for-happiness': 'Hector and the Search for Happiness — Henry Kim',
   '/writing/learnings-from-past-three-years': 'Learnings from past three years — Henry Kim',
-  '/extra-curricular': 'Extra-Curricular — Henry Kim',
+  '/extra-curricular': 'Experience — Henry Kim',
   '/extra-curricular/greenstone-grind': 'The Greenstone Grind — Henry Kim',
   '/extra-curricular/utkesa': 'UTKESA — Henry Kim',
   '/education': 'Education — Henry Kim',
@@ -68,7 +68,7 @@ const PAGE_TITLES: Record<string, string> = {
 };
 
 // Invisible affordance: the five nav pages answer to the keys 1–5.
-const KEY_ROUTES = ['/', '/projects', '/writing', '/extra-curricular', '/education'];
+const KEY_ROUTES = ['/', '/extra-curricular', '/projects', '/writing', '/education'];
 
 export default function App() {
   const { isDark, toggle } = useDarkMode();
@@ -249,9 +249,9 @@ export default function App() {
 
   const paletteActions: PaletteAction[] = [
     { label: 'Home', hint: '1', run: () => navigate('/') },
-    { label: 'Projects', hint: '2', run: () => navigate('/projects') },
-    { label: 'Writing', hint: '3', run: () => navigate('/writing') },
-    { label: 'Extra-Curricular', hint: '4', run: () => navigate('/extra-curricular') },
+    { label: 'Experience', hint: '2', run: () => navigate('/extra-curricular') },
+    { label: 'Projects', hint: '3', run: () => navigate('/projects') },
+    { label: 'Writing', hint: '4', run: () => navigate('/writing') },
     { label: 'Education', hint: '5', run: () => navigate('/education') },
     { label: 'Colophon', run: () => navigate('/colophon') },
     { label: 'Switch language', hint: lang === 'en' ? '한국어' : 'English', run: () => setLang(lang === 'en' ? 'ko' : 'en') },

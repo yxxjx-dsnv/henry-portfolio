@@ -32,7 +32,13 @@ export function ActivityItem({ item }: { item: Activity }) {
       {detail && detail.length > 0 && (
         <div className="detail-wrap" id={detailId}>
           <div className="detail-box">
-            {logo && <img className="activity-logo" src={logo} alt="" loading="lazy" />}
+            {logo && (
+              <div className="activity-logos">
+                {[logo].flat().map((src) => (
+                  <img key={src} className="activity-logo" src={src} alt="" loading="lazy" />
+                ))}
+              </div>
+            )}
             {detail.map((para, i) => (
               <Fragment key={i}>
                 <p>{t(para)}</p>

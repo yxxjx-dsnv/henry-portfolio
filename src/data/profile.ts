@@ -7,10 +7,10 @@ export const profile = {
     email: 'mailto:mail2yjkim@gmail.com',
   },
   lastUpdated: {
-    home: '2026/10/12',
+    home: '2026/12/02',
     essays: '2025/01/02',
-    extraCurricular: '2026/10/12',
+    extraCurricular: '2026/12/02',
     education: '2026/10/12',
-    projects: '2026/10/12',
+    projects: '2026/12/02',
   },
 } as const;

@@ -2,11 +2,16 @@ import type { Activity } from '../types';
 
 export const activities: Activity[] = [
   {
-    prefix: 'Full Stack Developer Intern at Nu Eyne', // no link: no official URL given yet
-    suffix: ' (LIVEALL, EAP program)',
-    date: 'Sep 2026 - Dec 2026 (planned)', // drop "(planned)" once it has ended
+    prefix: 'Software Engineer (SWE) / Project Manager (PM) at ',
+    link: { label: 'LIVEALL', url: 'https://liveall.kr' },
+    suffix: ' (리브올)',
+    date: 'Sep 2026 - Present',
+    logo: '/Images/liveall.png',
     detail: [
-      'I started on September 28, 2026 as a Full Stack Developer Intern at Nu Eyne, as part of LIVEALL, through the EAP program. It is planned to run until December 18, 2026.',
+      "I own LIVEALL's product engineering, from data modeling through deployment.",
+      'I built and shipped ITKKUM (잇꿈), the participant app and admin dashboard for an 80-participant youth program. The participant app is an installable PWA built with React 19, TypeScript, Vite and TanStack Query, with check-ins validated by Zod. The admin side is a Refine dashboard that tracks each flagged case from new to closed and keeps a full audit trail. The backend is Supabase Postgres with row-level security. Risk detection runs in database triggers and pg_cron jobs, sign-up goes through an Edge Function behind Cloudflare Turnstile, and the system is tested with pgTAP and Playwright.',
+      'LIVEWORK (리브워크) is a disability-employment platform in development. As project manager I am scoping its employer and operations dashboards. The groundwork is in place: a pnpm monorepo with an Expo worker app and a Refine operations console on Supabase, with access rules verified by pgTAP tests.',
+      'I built the company website, liveall.kr, from day one and continue to ship updates. It is a static site with scroll-driven UI in vanilla JavaScript, hosted on Cloudflare Pages, with edge redirects, DNS and email routing also on Cloudflare. For search it uses hreflang tags, JSON-LD structured data and multilingual sitemaps.',
     ],
   },
   {
@@ -27,6 +32,7 @@ export const activities: Activity[] = [
     suffix: ' — mine-life immersion with the Ontario Mining Association × Equinox Gold',
     date: 'Feb 2026',
     slug: 'greenstone-grind',
+    logo: ['/Images/oma.svg', '/Images/equinox-gold.svg'],
     detail: [
       'Selected as one of 11 U of T Engineering students from 75+ applicants for a week inside an operating gold mine in Geraldton, Ontario, rotating through open-pit operations, the mill, geology, maintenance, and emergency response. The full story, with photographs, lives on its own page.',
     ],
@@ -37,6 +43,7 @@ export const activities: Activity[] = [
     suffix: ' (Korean Engineering Students\' Association)',
     date: 'Sep 2025 - Aug 2026',
     slug: 'utkesa',
+    logo: '/Images/utkesa.png',
     detail: [
       'The University of Toronto Korean Engineering Students\' Association connects Korean engineering students through academic support, professional development, and social networking. I joined the Event Department as an intern in September 2025, became an executive in January 2026, and served until August 2026.',
       'In the Event Department I helped plan and run UTKESA\'s social and professional events, handling logistics and collaborations.',
@@ -48,6 +55,7 @@ export const activities: Activity[] = [
     link: { label: 'MONO', url: '/projects/aerious#mono' }, // its story, inside the ÆRIOUS page
     suffix: ' (Startup)',
     date: 'May 2025 - On hold',
+    logo: '/media/mono/mono-logo.png',
     detail: [
       'Designed an AI resale analytics platform meant to predict a product\'s resale profit and automate its Shopify listing, to take the guesswork out of sourcing and pricing. It has not launched and is on hold.',
     ],
@@ -56,6 +64,7 @@ export const activities: Activity[] = [
     prefix: 'Project Leader at WGSS Grad Council 2025 ',
     link: { label: '(@wgssgrads25)', url: 'https://www.instagram.com/wgssgrads25/' },
     date: 'May 2024 - Jun 2025',
+    logo: '/Images/wgss-grads25.png',
     detail: [
       'Elected to run the Class of 2025’s senior events: Spirit Week, the Grad Cruise, and the graduation ceremony. I handled the budgets and the problems that came up.',
     ],
@@ -64,14 +73,16 @@ export const activities: Activity[] = [
     prefix: 'President at WGSS LEO Club ',
     link: { label: '(@wgssleos)', url: 'https://www.instagram.com/wgssleos/' },
     date: 'Sep 2023 - Jun 2025',
+    logo: '/Images/leo.png',
     detail: [
       'Treasurer, then President, of a club whose fundraising and community service had gone quiet. I set up financial tracking, grew membership through eco-awareness projects like campus recycling, and expanded its local volunteering.',
     ],
   },
   {
-    prefix: 'Co-President at ',
+    prefix: 'Co-President / Director of Planning & Development Dept. at ',
     link: { label: 'Unity 4 Charity (U4C)', url: 'https://unity4charity.com' },
-    date: 'Aug 2023 - Jun 2025',
+    date: 'Aug 2023 - Apr 2025',
+    logo: '/Images/u4c.png',
     detail: [
       'Took a loose group and made it a certified BC non-profit, with proper departments and automated volunteer systems. We ran refugee aid campaigns, grew donations by 40%, and partnered with local organizations.',
     ],
@@ -80,6 +91,7 @@ export const activities: Activity[] = [
     prefix: 'Vice-President at WGSS Korean Culture Club ',
     link: { label: '(@wgsskoreancultureclub)', url: 'https://www.instagram.com/wgsskoreancultureclub/' },
     date: 'Jun 2024 - Mar 2025',
+    logo: '/Images/kcc.png',
     detail: [
       'Organized the club’s cultural showcases, traditional food festivals, and Korean language workshops for the school, and grew participation.',
     ],
@@ -87,7 +99,8 @@ export const activities: Activity[] = [
   {
     prefix: 'Teaching Assistant (TA) at ',
     link: { label: 'Canada Kwanglim Korean School', url: 'https://www.kwanglim.ca/school' },
-    date: 'Aug 2024 - Jan 2025',
+    date: 'Aug 2024 - Dec 2024',
+    logo: '/Images/kwanglim.svg',
     detail: [
       'Assisted the advanced Korean classes, preparing students for the TOPIK exam with custom lesson plans and real-life examples, plus Q&A and one-on-one tutoring.',
     ],

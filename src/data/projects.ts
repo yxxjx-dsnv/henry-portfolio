@@ -3,6 +3,33 @@ import type { Project } from '../types';
 // Brief project archive drawn from the resume. Hover a row for a one-line detail.
 export const projects: Project[] = [
   {
+    name: 'ITKKUM (잇꿈) — Youth Program App and Admin Dashboard',
+    date: 'Sep 2026 - Nov 2026',
+    stack: ['React', 'TypeScript', 'PWA', 'Refine', 'Supabase', 'Playwright'],
+    link: { label: 'LIVEALL', url: 'https://liveall.kr' },
+    detail: [
+      'The participant app and admin dashboard for an 80-participant youth program, shipped at LIVEALL. The mobile side is an installable PWA in React 19, TypeScript and Vite, with TanStack Query and Zod-validated check-ins. The desktop side is a Refine admin dashboard that tracks every flagged case from new to closed with a full audit trail. Underneath is Supabase Postgres with row-level security, risk detection in triggers and pg_cron, a sign-up Edge Function behind Cloudflare Turnstile, and pgTAP plus Playwright tests.',
+    ],
+  },
+  {
+    name: 'LIVEWORK (리브워크) — Disability-Employment Platform',
+    date: 'Oct 2026 - Present',
+    stack: ['Expo', 'Refine', 'Supabase', 'pnpm', 'pgTAP'],
+    link: { label: 'LIVEALL', url: 'https://liveall.kr' },
+    detail: [
+      'A disability-employment platform at LIVEALL, still in progress. As project manager I am scoping the employer and operations dashboards. The groundwork is built: a pnpm monorepo with an Expo worker app and a Refine ops console on Supabase, with access rules pinned by pgTAP tests.',
+    ],
+  },
+  {
+    name: 'LIVEALL Company Website',
+    date: 'Oct 2026 - Present',
+    stack: ['JavaScript', 'Cloudflare Pages', 'SEO'],
+    link: { label: 'liveall.kr', url: 'https://liveall.kr' },
+    detail: [
+      "LIVEALL's company website, which I built from day one and keep shipping updates to. The front end is a static build with scroll-driven UI in vanilla JS. It runs on Cloudflare, with Pages hosting, edge redirects, DNS and email routing. For search it carries hreflang tags, JSON-LD structured data and multilingual sitemaps.",
+    ],
+  },
+  {
     name: 'Incheon ASRS — AI/ML Voice Recognition for Grid-Based Warehouse Robots',
     date: 'Aug 2026 - Oct 2026',
     stack: ['AI/ML', 'Voice Recognition', 'Robotics', 'Embedded', 'Fleet Control'],

@@ -46,3 +46,11 @@ test('a slugged activity titles itself as a link to its story page', () => {
     '/extra-curricular/greenstone-grind',
   );
 });
+
+test('a row with two partner logos shows both, side by side in one strip', () => {
+  const { container } = render(
+    <ActivityItem item={{ prefix: 'Mine week', date: 'x', detail: ['Para.'], logo: ['/a.svg', '/b.svg'] }} />,
+  );
+  const logos = container.querySelectorAll('.activity-logos img');
+  expect([...logos].map((i) => i.getAttribute('src'))).toEqual(['/a.svg', '/b.svg']);
+});

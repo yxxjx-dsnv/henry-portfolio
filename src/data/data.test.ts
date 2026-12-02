@@ -10,13 +10,13 @@ test('activities has 10 entries, each with a prefix and date', () => {
   }
 });
 
-test('first activity is the current Nu Eyne internship, ending on its planned date', () => {
+test('first activity is the current LIVEALL role, with its logo', () => {
   const first = activities[0];
-  expect(first.prefix).toBe('Full Stack Developer Intern at Nu Eyne');
-  expect(first.suffix).toContain('LIVEALL');
-  expect(first.link).toBeUndefined(); // no official URL yet
-  expect(first.date).toBe('Sep 2026 - Dec 2026 (planned)');
-  expect(first.detail).toHaveLength(1); // a detail makes the row an expandable control (BUG-3)
+  expect(first.prefix).toBe('Software Engineer (SWE) / Project Manager (PM) at ');
+  expect(first.link).toEqual({ label: 'LIVEALL', url: 'https://liveall.kr' });
+  expect(first.date).toBe('Sep 2026 - Present');
+  expect(first.logo).toBe('/Images/liveall.png');
+  expect(first.detail).toHaveLength(4); // a detail makes the row an expandable control (BUG-3)
 });
 
 test('the Incheon Robotics internship follows, ended, with its logo', () => {
@@ -54,6 +54,6 @@ test('education is grouped by school with nested programs', () => {
 test('profile exposes social links and section dates', () => {
   expect(profile.social.github).toBe('https://github.com/yxxjx-dsnv');
   expect(profile.social.email).toBe('mailto:mail2yjkim@gmail.com');
-  expect(profile.lastUpdated.home).toBe('2026/10/12');
+  expect(profile.lastUpdated.home).toBe('2026/12/02');
   expect(profile.lastUpdated.essays).toBe('2025/01/02');
 });

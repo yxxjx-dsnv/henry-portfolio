@@ -119,6 +119,11 @@ export function Sidebar({ isDark, onToggleDark, open, onClose }: Props) {
           </NavLink>
         </li>
         <li>
+          <NavLink to="/extra-curricular" className={navClass}>
+            Experience
+          </NavLink>
+        </li>
+        <li>
           <NavLink to="/projects" className={navClass}>
             Projects
           </NavLink>
@@ -126,11 +131,6 @@ export function Sidebar({ isDark, onToggleDark, open, onClose }: Props) {
         <li>
           <NavLink to="/writing" className={navClass}>
             Writing
-          </NavLink>
-        </li>
-        <li>
-          <NavLink to="/extra-curricular" className={navClass}>
-            Extra-Curricular
           </NavLink>
         </li>
         <li>

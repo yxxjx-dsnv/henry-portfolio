@@ -17,9 +17,9 @@ const ko: Record<string, string> = {
   'AI/Robotics Engineering Intern': 'AI/로보틱스 엔지니어링 인턴',
   'its own page': '별도 페이지',
   'implementing AI/ML voice recognition system': 'AI/ML 음성 인식 시스템 구현',
-  'Full Stack Developer Intern': 'Full Stack 개발자 인턴',
-  "Since September 2026 I've been a {role} at Nu Eyne, as part of LIVEALL, through the EAP program. It's planned to run until December 2026.":
-    '2026년 9월부터 EAP 사업의 일환으로 Nu Eyne에서 LIVEALL 소속 {role}으로 일하고 있습니다. 2026년 12월까지 근무할 예정입니다.',
+  'Software Engineer / Project Manager': '소프트웨어 엔지니어 / 프로젝트 매니저',
+  "Since September 2026 I've been a {role} at {liveall} (리브올). I own its product engineering end to end, from data modeling to deployment.":
+    '2026년 9월부터 {liveall}(리브올)에서 {role}로 일하고 있습니다. 데이터 모델링부터 배포까지 제품 개발 전체를 맡고 있습니다.',
   "From August to October 2026 I was an {role} at {incheon} (주식회사 인천로보틱스). They build grid-based warehouse robots. My job was {job} that lets an operator control the whole system without touching the screen. I worked on the robot build too. It all lives on {page}.":
     '2026년 8월부터 10월까지 {incheon}(주식회사 인천로보틱스)에서 {role}으로 일했습니다. 그리드 기반 창고 로봇을 만드는 회사입니다. 제가 맡은 일은 {job}이었습니다. 운영자가 화면을 만지지 않고도 시스템 전체를 제어하게 해 주는 기능입니다. 로봇 제작에도 함께 참여했습니다. 자세한 내용은 {page}에 정리해 두었습니다.',
   'AX engineer': 'AX 엔지니어',

@@ -958,6 +958,7 @@ body.dark-mode .model-poster img, body.dark-mode .model-mount { border-color: #3
 /* A timeline title that links to its story page (an internal link, no
    target=_blank) reads as a title, not a muted link: normal text colour,
    underline only on hover. External org links keep their link styling. */
+.activity-item > p { word-break: keep-all; } /* a Korean name like (리브올) wraps whole, not mid-word */
 .activity-item > p a:not([target="_blank"]) { color: inherit; }
 .activity-item > p a:not([target="_blank"]):hover { text-decoration: underline; }
 .extra-curricular-section .text .activity-item .date p {
@@ -1044,7 +1045,9 @@ body.dark-mode .activity-item.in-view::before {
 
 /* an org mark at the head of a timeline detail — black artwork, so dark mode
    inverts it rather than shipping a second file */
-.activity-logo { display: block; width: 132px; height: auto; margin: 0 0 12px; }
+/* wide wordmarks run 132px across, square seals stop at 56px tall; partners sit side by side */
+.activity-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin: 0 0 12px; }
+.activity-logo { display: block; width: auto; height: auto; max-width: 132px; max-height: 56px; }
 body.dark-mode .activity-logo { filter: invert(1); }
 
 body.dark-mode .detail-box { color: #c6c4c4; border-left-color: #2e2e2e; }

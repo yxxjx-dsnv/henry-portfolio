@@ -42,7 +42,7 @@ test('Essays shows the essay hero and prompt', () => {
 
 test('ExtraCurricular renders one timeline item per activity', () => {
   const { container } = renderExtraCurricular();
-  expect(screen.getByRole('heading', { name: 'Extra-Curricular' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Experience' })).toBeInTheDocument();
   expect(container.querySelectorAll('.activity-item')).toHaveLength(activities.length);
 });
 

@@ -60,8 +60,10 @@ test('unknown paths render the quiet 404 page', () => {
 
 test('number keys quietly navigate between pages', () => {
   renderAt('/');
-  fireEvent.keyDown(document, { key: '3' });
+  fireEvent.keyDown(document, { key: '4' });
   expect(screen.getByRole('heading', { name: 'Writing' })).toBeInTheDocument();
+  fireEvent.keyDown(document, { key: '2' });
+  expect(screen.getByRole('heading', { name: 'Experience' })).toBeInTheDocument();
 });
 
 test('colophon page renders with the printer mark', () => {
@@ -127,7 +129,7 @@ test('the badge cover greets an arrival, but coming back Home lands on the site'
   const scroll = vi.spyOn(window, 'scrollTo');
   renderAt('/');
   expect(scroll).toHaveBeenLastCalledWith({ top: 0, behavior: 'instant' });
-  fireEvent.keyDown(document, { key: '3' }); // off to Writing…
+  fireEvent.keyDown(document, { key: '4' }); // off to Writing…
   fireEvent.keyDown(document, { key: '1' }); // …and back Home
   expect(scroll).toHaveBeenLastCalledWith({ top: 900, behavior: 'instant' });
   height.mockRestore();

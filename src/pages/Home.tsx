@@ -30,8 +30,9 @@ export function Home() {
             </li>
             <br />
             <li>
-              {tx("Since September 2026 I've been a {role} at Nu Eyne, as part of LIVEALL, through the EAP program. It's planned to run until December 2026.", {
-                role: <u><b>{t('Full Stack Developer Intern')}</b></u>,
+              {tx("Since September 2026 I've been a {role} at {liveall} (리브올). I own its product engineering end to end, from data modeling to deployment.", {
+                role: <u><b>{t('Software Engineer / Project Manager')}</b></u>,
+                liveall: ext('https://liveall.kr', 'LIVEALL'),
               })}
             </li>
             <br />
